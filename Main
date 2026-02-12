@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TwiddleFinger Portable Wrapper</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 50px; background: #1a1a1a; color: white; }
+        .box { border: 2px solid #ff4e4e; padding: 20px; border-radius: 10px; display: inline-block; }
+        button { background: #ff4e4e; color: white; border: none; padding: 15px 30px; font-size: 18px; cursor: pointer; border-radius: 5px; margin-top: 20px; }
+        button:hover { background: #ff7878; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>TwiddleFinger.exe</h1>
+        <p>This HTML file acts as a container for the TwiddleFinger Windows application.</p>
+        <p>Note: Browsers cannot run .exe files directly for security reasons.</p>
+        <button onclick="extractEXE()">Download / Extract EXE</button>
+    </div>
+
+    <script>
+        // Note: Replace the placeholder below with the Base64 data of your file 
+        // to make it fully self-contained.
+        const fileName = "TwiddleFinger.exe";
+        const base64Data = "TVpQAAIAAAAEAA..."; // [Truncated for brevity]
+
+        function extractEXE() {
+            const byteCharacters = atob(base64Data);
+            const byteNumbers = new Array(byteCharacters.length);
+            for (let i = 0; i < byteCharacters.length; i++) {
+                byteNumbers[i] = byteCharacters.charCodeAt(i);
+            }
+            const byteArray = new Uint8Array(byteNumbers);
+            const blob = new Blob([byteArray], {type: "application/octet-stream"});
+            
+            const link = document.createElement('a');
+            link.href = window.URL.createObjectURL(blob);
+            link.download = fileName;
+            link.click();
+        }
+    </script>
+</body>
+</html>
